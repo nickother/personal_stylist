@@ -2,14 +2,15 @@
 import { html, render, useState, useEffect, Icone, Folha, rascunhos } from "./base.js";
 import { E, iniciar, useDados, um } from "./dados.js";
 import { TelaVestir } from "./vestir.js";
+import { TelaSugestoes } from "./sugestoes.js";
 import { TelaPecas, FichaPeca, Adicionar } from "./pecas.js";
 import { TelaLooks, Montador } from "./looks.js";
 import { TelaAgenda, TelaMalas } from "./agenda.js";
 import { TelaConsultoria } from "./consultoria.js";
 import { TelaNumeros, TelaDesejos, TelaPerfil } from "./outras.js";
 
-const TELAS = { consultoria: ["Consultoria", TelaConsultoria], vestir: ["Vestir", TelaVestir], armario: ["Armário", TelaPecas], looks: ["Looks", TelaLooks], agenda: ["Agenda", TelaAgenda], numeros: ["Números", TelaNumeros], malas: ["Malas", TelaMalas], desejos: ["Desejos", TelaDesejos], perfil: ["Perfil", TelaPerfil] };
-const IC = { armario: "pecas" }, FIXAS = ["consultoria", "vestir", "armario", "looks"];
+const TELAS = { consultoria: ["Consultoria", TelaConsultoria], sugestoes: ["Sugestões", TelaSugestoes], vestir: ["Vestir", TelaVestir], armario: ["Armário", TelaPecas], looks: ["Looks", TelaLooks], agenda: ["Agenda", TelaAgenda], numeros: ["Números", TelaNumeros], malas: ["Malas", TelaMalas], desejos: ["Desejos", TelaDesejos], perfil: ["Perfil", TelaPerfil] };
+const IC = { armario: "pecas" }, FIXAS = ["consultoria", "sugestoes", "vestir", "armario"];
 const qual = () => { const h = location.hash.slice(1); return TELAS[h] ? h : "consultoria"; };
 
 function App() {

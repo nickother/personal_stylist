@@ -1,7 +1,7 @@
 // Looks: coleções (lookbooks) e o montador com arrastar, aumentar e sobrepor.
 import { html, useState, useRef, Icone, Folha, Chips, Campo, Vazio, CATEGORIAS, novoId, cap, isoDia, plural, useRascunho } from "./base.js";
 import { lista, ativos, um, salvar, apagar, avisar, perfil } from "./dados.js";
-import { arrumar } from "./regras.js";
+import { arrumar, periodoDe } from "./regras.js";
 import { Foto, Prancheta, Mini, pecasDe } from "./pecas.js";
 
 export function TelaLooks({ abrirLook }) {
@@ -15,7 +15,7 @@ export function TelaLooks({ abrirLook }) {
 
 export function Montador({ look, fechar }) {
   const chave = "look-" + (look.id || "novo"), [v, set, limpar] = useRascunho(chave, () => 0);
-  const ini = () => ({ id: look.id || null, nome: look.nome || "", itens: look.itens || [], prancheta: look.prancheta?.length ? look.prancheta : arrumar(pecasDe(look)), ocasioes: look.ocasioes || [], colecoes: look.colecoes || [], notas: look.notas || "", mensagem: look.mensagem || "", nota: look.nota ?? null, favorito: !!look.favorito, criadoEm: look.criadoEm || isoDia() });
+  const ini = () => ({ id: look.id || null, nome: look.nome || "", itens: look.itens || [], prancheta: look.prancheta?.length ? look.prancheta : arrumar(pecasDe(look)), ocasioes: look.ocasioes || [], colecoes: look.colecoes || [], notas: look.notas || "", mensagem: look.mensagem || "", nota: look.nota ?? null, favorito: !!look.favorito, periodo: look.periodo || periodoDe(look), criadoEm: look.criadoEm || isoDia() });
   const [l0] = useState(ini), l = v && typeof v === "object" ? v : l0, muda = o => set({ ...l, ...o });
   const [cat, setCat] = useState("cima"), [ativo, setAtivo] = useState(null), [dia, setDia] = useState(isoDia()), [ex, setEx] = useState(false), [nc, setNc] = useState(""), pr = useRef(), arr = useRef(null), agora = useRef(l); agora.current = l;
   const sair = () => { limpar(0); fechar(); };
@@ -35,6 +35,7 @@ export function Montador({ look, fechar }) {
     <div><${Chips} rotulo="Categoria" opcoes=${CATEGORIAS.filter(c => ativos().some(i => i.categoria === c[0]))} valor=${cat} mudar=${setCat} /><div class="gaveta">${ativos().filter(i => i.categoria === cat).map(i => html`<${Mini} key=${i.id} i=${i} marcado=${l.itens.includes(i.id)} onClick=${() => por(i)} />`)}</div>
       <div class="form"><${Campo} r="Nome do look"><input value=${l.nome} onInput=${e => muda({ nome: e.target.value })} placeholder="Ex.: Visita de terça" /><//>
         <div class="campo"><span>Ocasiões</span><${Chips} varios rotulo="Ocasiões" opcoes=${[...new Set([...perfil().ocasioes.map(o => o.nome), ...l.ocasioes])]} valor=${l.ocasioes} mudar=${x => muda({ ocasioes: x })} /></div>
+        <div class="campo"><span>Período</span><${Chips} rotulo="Período" opcoes=${[["dia", "Dia"], ["noite", "Noite"]]} valor=${l.periodo || "dia"} mudar=${x => muda({ periodo: x })} /></div>
         <div class="campo"><span>Coleções</span>${cols.length > 0 && html`<${Chips} varios rotulo="Coleções" opcoes=${cols} valor=${l.colecoes} mudar=${x => muda({ colecoes: x })} />`}<form class="linha" onSubmit=${e => { e.preventDefault(); if (nc.trim()) { muda({ colecoes: [...new Set([...l.colecoes, nc.trim()])] }); setNc(""); } }}><input aria-label="Nova coleção" placeholder="Nova coleção" value=${nc} onInput=${e => setNc(e.target.value)} /><button class="secundario">Criar</button></form></div>
         ${l.mensagem && html`<p class="obs"><strong>O que comunica:</strong> ${l.mensagem}</p>`}
         <${Campo} r="Anotações"><textarea rows="2" value=${l.notas} onInput=${e => muda({ notas: e.target.value })}></textarea><//>

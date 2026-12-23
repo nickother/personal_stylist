@@ -58,7 +58,7 @@ const I = {
   vestir: "M12 4a2 2 0 1 1 2 2c-1.2 0-2 .8-2 2v1L3 15.5V18h18v-2.500L12 9",
   pecas: "M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-.5 1.500-2 2.500-4 2.500S8.500 5.500 8 4Z",
   looks: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z", agenda: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-  consultoria: "M4 5h16v11H11l-5 4v-4H4z", numeros: "M5 20V11M12 20V4M19 20v-6", malas: "M5 8h14v12H5zM9 8V4h6v4M9 12v4M15 12v4",
+  sugestoes: "M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M12 8a4 4 0 1 0 4 4 3 3 0 0 1-4-4z", consultoria: "M4 5h16v11H11l-5 4v-4H4z", numeros: "M5 20V11M12 20V4M19 20v-6", malas: "M5 8h14v12H5zM9 8V4h6v4M9 12v4M15 12v4",
   desejos: "M12 20s-8-5-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15 12 20 12 20Z", perfil: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3.500-6 8-6s8 2 8 6",
   mais: "M4 7h16M4 12h16M4 17h16", add: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", trava: "M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3", solta: "M6 11h12v9H6zM8.500 11V7a3.500 3.500 0 0 1 6.800-1.200",
   esq: "M15 5l-7 7 7 7", dir: "M9 5l7 7-7 7", sorteio: "M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3M14 9c.8-1.200 1.700-2 3-2h3M17 4l3 3-3 3M17 14l3 3-3 3",

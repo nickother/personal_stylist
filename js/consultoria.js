@@ -3,6 +3,7 @@ import { html, useState, useEffect, useRef, Icone, Folha, Chips, Campo, Texto, n
 import { E, lista, um, salvar, apagar, perfil, avisar, guardarFoto, apagarFoto, fotoUrl } from "./dados.js";
 import { FASES, conversar, analisar, erroIA, paraLevar, pesquisar, buscaWeb } from "./ia.js";
 import { fotoLeve } from "./fundo.js";
+import { MelhoresDoDia } from "./sugestoes.js";
 import { Prancheta, Foto } from "./pecas.js";
 
 const curso = { ctl: null, texto: "" }; // a resposta em andamento sobrevive à troca de tela
@@ -51,7 +52,7 @@ export function TelaConsultoria({ abrirLook, abrirPeca }) {
     <ol class="fases">${FASES.map((n, i) => html`<li class=${i + 1 < p.fase ? "feita" : i + 1 === p.fase ? "agora" : ""} aria-current=${i + 1 === p.fase ? "step" : undefined}>${n}</li>`)}</ol>
     <div class="consultoria-in"><div class="conversa"><div class="falas" aria-live="polite">
         ${!ms.length && !curso.ctl && html`<div class="convite"><h2>Mande a foto do look e diga para onde vai.</h2><p>A equipe dá nota de 0 a 5, conta o que o look comunica e mostra como melhorar com as suas roupas. Para a consultoria completa, em seis fases, toque em Vamos começar.</p>
-          ${pecas.length > 0 ? html`<div class="citadas">${pecas.slice(0, 14).map(i => html`<button key=${i.id} onClick=${() => abrirPeca(i.id)} aria-label=${i.nome}><${Foto} i=${i} /></button>`)}</div>` : html`<div class="linha"><a class="primario" href="#armario">Cadastrar minhas roupas</a>${E.local && html`<a class="secundario" href="#perfil">Trazer meus dados</a>`}</div>`}</div>`}
+          ${pecas.length > 0 ? html`<div class="citadas">${pecas.slice(0, 14).map(i => html`<button key=${i.id} onClick=${() => abrirPeca(i.id)} aria-label=${i.nome}><${Foto} i=${i} /></button>`)}</div>` : html`<div class="linha"><a class="primario" href="#armario">Cadastrar minhas roupas</a>${E.local && html`<a class="secundario" href="#perfil">Trazer meus dados</a>`}</div>`}</div><${MelhoresDoDia} abrirLook=${abrirLook} />`}
         ${ms.map(m => html`<div key=${m.id} class=${"fala " + m.quem}>${m.quem === "eu" ? html`<p>${m.texto}</p>${m.nFotos > 0 && html`<small>${plural(m.nFotos, "foto enviada", "fotos enviadas")}</small>`}` : html`<${Texto}>${m.texto}<//><${Citadas} texto=${m.texto} abrir=${abrirPeca} />${m.fontes?.length > 0 && html`<p class="obs">Fontes: ${m.fontes.map(s => html`<a href=${s.url} target="_blank" rel="noopener">${s.title}</a> `)}</p>`}`}</div>`)}
         ${curso.ctl && html`<div class="fala equipe">${curso.texto ? html`<${Texto}>${curso.texto}<//>` : html`<p class="pensando">A equipe está pensando…</p>`}</div>`}<div ref=${fim}></div></div>
       ${!tem && E.local ? html`<div class="linha"><button class="primario" onClick=${() => setFora(true)}>Consultar pelo Claude</button><a class="secundario" href="#perfil">Conversar aqui com chave da API</a></div>` : !tem ? html`<p class="obs">A consultoria funciona com o app aberto no Claude, na sua conta.</p>` : html`
