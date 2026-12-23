@@ -1,4 +1,4 @@
-// Desenhos de peças: usados nos peças sem foto e em qualquer peça cadastrada sem foto.
+// Desenhos usados só nas peças cadastradas sem foto.
 import { html, hexOk } from "./base.js";
 const tom = (hex, k) => "#" + [1, 3, 5].map(i => Math.round(Math.min(255, Math.max(0, parseInt(hex.slice(i, i + 2), 16) * (1 + k) + (k > 0 ? 255 * k * .25 : 0)))).toString(16).padStart(2, "0")).join("");
 const TORSO = "M70 28 42 40 14 92l26 14 14-24v96h92V82l14 24 26-14-28-52-28-12c-6 12-16 18-30 18s-24-6-30-18Z";
