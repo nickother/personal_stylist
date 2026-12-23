@@ -14,7 +14,7 @@ export const lista = c => [...real[c].values()];
 export const um = (c, id) => real[c].get(id);
 export const ativos = () => lista("itens").filter(i => i.status === "ativo" || !i.status);
 export const perfil = () => ({ cidade: "São Paulo", ocasioes: OCASIOES, palavras: [], fase: 1, ...(real.config.get("perfil") || {}) });
-export const fotoUrl = f => f ? urls.get(f) || (E.local ? "data:," : "/_blob/" + encodeURIComponent(f)) : null;
+export const fotoUrl = f => f ? urls.get(f) || (E.local && f.startsWith("site:") ? "roupas/" + encodeURIComponent(f.slice(5)) + ".webp" : E.local ? "data:," : "/_blob/" + encodeURIComponent(f)) : null;
 
 // Uma gravação por vez em cada documento; se chegarem várias, só a última espera.
 const filas = new Map();
@@ -82,7 +82,7 @@ function ouvir(db, relogio) {
 async function iniciarLocal() {
   const L = await import("./local.js"); E.local = L; E.assets = L.assets; E.downloads = L.downloads;
   for (const [id, b] of await L.fotos()) urls.set(id, URL.createObjectURL(b));
-  ouvir(L.db); navigator.storage?.persist?.().catch(() => {}); await ligarChave();
+  await L.semear().catch(() => {}); ouvir(L.db); navigator.storage?.persist?.().catch(() => {}); await ligarChave();
 }
 export async function ligarChave() { E.sample = await E.local.criarSample().catch(() => null); E.limites = E.sample ? await E.sample.limits() : null; mudou(); }
 

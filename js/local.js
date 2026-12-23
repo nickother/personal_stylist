@@ -22,6 +22,14 @@ export const assets = {
 };
 export const fotos = async () => (await tudo("fotos")).map(([id, f]) => [id, new Blob([f.bytes], { type: f.tipo })]);
 
+/** Roupas que vêm com o site. Entram uma vez cada: o que a pessoa editou, importou ou apagou não volta. */
+export async function semear() {
+  const r = await fetch("roupas/pecas.json"); if (!r.ok) return;
+  const ja = new Set(await pedido((await loja("ajustes")).get("semeadas")) || []), tem = new Set((await tudo("docs")).map(([k]) => k)); let novas = 0;
+  for (const p of (await r.json()).pecas) if (!ja.has(p.id)) { if (!tem.has("itens/" + p.id)) await por("docs", "itens/" + p.id, { ...p, foto: "site:" + p.id }); ja.add(p.id); novas++; }
+  if (novas) await por("ajustes", "semeadas", [...ja]);
+}
+
 export const downloads = { async save({ filename, data }) {
   const b = new Blob([data], { type: "application/json" }), f = new File([b], filename, { type: "application/json" });
   if (matchMedia("(pointer:coarse)").matches && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] });

@@ -7,10 +7,11 @@ import { Prancheta } from "./pecas.js";
 const PERIODOS = [["dia", "Para o dia"], ["noite", "Para a noite"]];
 let escolhida = null;
 const ocasioes = () => perfil().ocasioes;
-// Começa pela ocasião que mais tem looks prontos.
+// Começa pela ocasião com mais looks prontos; sem looks, pela que tem mais roupas.
 function ocasiaoInicial() {
   const looks = lista("looks"), conta = o => looks.filter(l => l.ocasioes?.includes(o.nome) || l.colecoes?.some(c => c.includes(o.nome))).length;
-  return [...ocasioes()].sort((a, b) => conta(b) - conta(a))[0];
+  const roupas = o => ativos().filter(i => i.ocasioes?.includes(o.nome)).length;
+  return [...ocasioes()].sort((a, b) => conta(b) - conta(a) || roupas(b) - roupas(a))[0];
 }
 const atual = () => ocasioes().find(o => o.nome === escolhida) || ocasiaoInicial() || { nome: "Dia a dia", formalidade: 3 };
 const pecas = l => l.itens.map(i => um("itens", i)?.nome).filter(Boolean).join(" + ");

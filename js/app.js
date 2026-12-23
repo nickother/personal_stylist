@@ -2,6 +2,7 @@
 import { html, render, useState, useEffect, Icone, Folha, rascunhos } from "./base.js";
 import { E, iniciar, useDados, um } from "./dados.js";
 import { TelaVestir } from "./vestir.js";
+import { TelaAmostra } from "./amostra.js";
 import { TelaSugestoes } from "./sugestoes.js";
 import { TelaPecas, FichaPeca, Adicionar } from "./pecas.js";
 import { TelaLooks, Montador } from "./looks.js";
@@ -9,7 +10,7 @@ import { TelaAgenda, TelaMalas } from "./agenda.js";
 import { TelaConsultoria } from "./consultoria.js";
 import { TelaNumeros, TelaDesejos, TelaPerfil } from "./outras.js";
 
-const TELAS = { consultoria: ["Consultoria", TelaConsultoria], sugestoes: ["Sugestões", TelaSugestoes], vestir: ["Vestir", TelaVestir], armario: ["Armário", TelaPecas], looks: ["Looks", TelaLooks], agenda: ["Agenda", TelaAgenda], numeros: ["Números", TelaNumeros], malas: ["Malas", TelaMalas], desejos: ["Desejos", TelaDesejos], perfil: ["Perfil", TelaPerfil] };
+const TELAS = { consultoria: ["Consultoria", TelaConsultoria], sugestoes: ["Sugestões", TelaSugestoes], vestir: ["Vestir", TelaVestir], armario: ["Armário", TelaPecas], looks: ["Looks", TelaLooks], agenda: ["Agenda", TelaAgenda], numeros: ["Números", TelaNumeros], malas: ["Malas", TelaMalas], desejos: ["Desejos", TelaDesejos], perfil: ["Perfil", TelaPerfil], amostra: ["Design novo", TelaAmostra] };
 const IC = { armario: "pecas" }, FIXAS = ["consultoria", "sugestoes", "vestir", "armario"];
 const qual = () => { const h = location.hash.slice(1); return TELAS[h] ? h : "consultoria"; };
 
@@ -19,6 +20,7 @@ function App() {
   useEffect(() => { const f = () => { setT(qual()); setPeca(null); setLook(null); setMais(false); scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   useEffect(() => { const over = e => e.preventDefault(), drop = e => { e.preventDefault(); if (!document.querySelector("dialog[open]") && t !== "consultoria" && e.dataTransfer.files.length) setAdd({ desejo: t === "desejos", arquivos: [...e.dataTransfer.files] }); }; addEventListener("dragover", over); addEventListener("drop", drop); return () => { removeEventListener("dragover", over); removeEventListener("drop", drop); }; }, [t]);
   const Tela = TELAS[t][1], link = k => html`<a key=${k} href=${"#" + k} aria-current=${t === k ? "page" : undefined} onClick=${() => { setMais(false); setPeca(null); setLook(null); setT(k); }}><${Icone} n=${IC[k] || k} /><span>${TELAS[k][0]}</span></a>`;
+  if (t === "amostra" && E.carregado) return html`<${TelaAmostra} /><${Aviso} />`;
   return html`<header class="topo"><a class="marca-app" href="#consultoria"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B57C9"/><path d="M8 12h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 12v5M20 17 9 27h22Z" fill="none" stroke="#FFC629" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Arara</a><nav aria-label="Telas">${Object.keys(TELAS).map(link)}</nav></header>
     ${E.carregado && !E.salva && html`<p class="aviso-topo">Nada está sendo salvo nesta visualização. Abra o app na sua conta do Claude para guardar suas peças.</p>`}
     ${E.carregado && E.desatualizado && html`<p class="aviso-topo">Sem contato com o seu armário agora. O que aparece pode estar desatualizado.</p>`}

@@ -1,0 +1,369 @@
+{
+ "pecas": [
+  {
+   "id": "bermuda-jeans-clara-1",
+   "nome": "Bermuda jeans clara",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#A9CCDE",
+     "nome": "Jeans claro"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Jeans",
+   "formalidade": 2,
+   "calor": 2,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "bermuda-veludo-cru-1",
+   "nome": "Bermuda de veludo cotelê off-white",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#EDE4D3",
+     "nome": "Cru"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Veludo cotelê",
+   "formalidade": 2,
+   "calor": 2,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "camiseta-branca-insider-1",
+   "nome": "Camiseta branca Insider",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#FAFAF8",
+     "nome": "Branco"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Poliamida com elastano",
+   "formalidade": 2,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "camiseta-marinho-insider-1",
+   "nome": "Camiseta marinho Insider",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#1D2A4A",
+     "nome": "Marinho"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": null,
+   "formalidade": 2,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "camiseta-uv-cinza-1",
+   "nome": "Camiseta UV cinza",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#8A9096",
+     "nome": "Cinza"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha esportiva",
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "camiseta-uv-preta-1",
+   "nome": "Camiseta UV preta",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#17181B",
+     "nome": "Preto"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha esportiva",
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "regata-branca-1",
+   "nome": "Regata branca",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#FAFAF8",
+     "nome": "Branco"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha canelada",
+   "formalidade": 2,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "regata-marinho-1",
+   "nome": "Regata marinho",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#1D2A4A",
+     "nome": "Marinho"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha canelada",
+   "formalidade": 2,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "regata-vinho-1",
+   "nome": "Regata vinho",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "hex": "#6B1F33",
+     "nome": "Vinho"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha canelada",
+   "formalidade": 2,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "short-azul-claro-1",
+   "nome": "Short azul-claro com cordão",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#A9C7E8",
+     "nome": "Azul-claro"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": null,
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "short-esportivo-azul-1",
+   "nome": "Short esportivo azul com forro",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#2F62B5",
+     "nome": "Azul"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": null,
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Esporte"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "short-praia-folhagem-1",
+   "nome": "Short de praia de folhagem",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#FAFAF8",
+     "nome": "Branco"
+    },
+    {
+     "hex": "#8A9096",
+     "nome": "Cinza"
+    }
+   ],
+   "estampa": "folhagem",
+   "tecido": null,
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": "Roupa de banho."
+  },
+  {
+   "id": "short-praia-ziguezague-1",
+   "nome": "Short de praia zigue-zague azul e branco",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "hex": "#FAFAF8",
+     "nome": "Branco"
+    },
+    {
+     "hex": "#1D2A4A",
+     "nome": "Marinho"
+    }
+   ],
+   "estampa": "zigue-zague",
+   "tecido": null,
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": "Roupa de banho."
+  }
+ ]
+}

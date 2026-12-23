@@ -17,7 +17,7 @@ export const ORIGENS = [["", "Não informada"], ["nova", "Nova"], ["brecho", "Br
 export const FORMAL = ["", "Bem casual", "Casual", "Casual arrumado", "Social", "Formal"];
 export const OCASIOES = [
   { nome: "Trabalho", formalidade: 3 }, { nome: "Reunião online", formalidade: 3 }, { nome: "Evento", formalidade: 4 },
-  { nome: "Fim de semana", formalidade: 2 }, { nome: "Em casa", formalidade: 1 },
+  { nome: "Fim de semana", formalidade: 2 }, { nome: "Em casa", formalidade: 1 }, { nome: "Praia", formalidade: 1 },
 ];
 export const CORES = [
   ["Branco", "#FAFAF8"], ["Cru", "#EDE4D3"], ["Bege", "#D2BC98"], ["Caramelo", "#B47B45"], ["Marrom", "#5E3E2B"],
