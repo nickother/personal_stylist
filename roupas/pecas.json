@@ -364,6 +364,74 @@
    "origem": null,
    "status": "ativo",
    "notas": "Roupa de banho."
+  },
+  {
+   "id": "camisa-listrada-azul-1",
+   "nome": "Camisa listrada azul e branca",
+   "categoria": "cima",
+   "tipo": "camisa",
+   "cores": [
+    {
+     "nome": "Branco",
+     "hex": "#F2F1EC"
+    },
+    {
+     "nome": "Azul-claro",
+     "hex": "#A9B9D0"
+    },
+    {
+     "nome": "Marinho",
+     "hex": "#2B3044"
+    },
+    {
+     "nome": "Vinho",
+     "hex": "#6B2A38"
+    }
+   ],
+   "estampa": "listras verticais",
+   "tecido": "Trama leve, com textura",
+   "formalidade": 3,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
+  },
+  {
+   "id": "camiseta-esportiva-raglan-1",
+   "nome": "Camiseta esportiva verde-azulada",
+   "categoria": "cima",
+   "tipo": "camiseta",
+   "cores": [
+    {
+     "nome": "Verde-azulado",
+     "hex": "#66ABC8"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Malha esportiva",
+   "formalidade": 1,
+   "calor": 1,
+   "chuva": false,
+   "ocasioes": [
+    "Praia",
+    "Esporte",
+    "Fim de semana"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "preco": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
   }
  ]
 }

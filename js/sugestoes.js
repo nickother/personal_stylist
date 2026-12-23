@@ -18,7 +18,7 @@ const pecas = l => l.itens.map(i => um("itens", i)?.nome).filter(Boolean).join("
 
 /** As duas melhores, lado a lado, para a tela inicial. */
 export function MelhoresDoDia({ abrirLook }) {
-  const oc = atual(), l = PERIODOS.map(([p, r]) => { const s = sugestoesDe(p, oc, lista("looks")); return [r, s.salvos[0] || s.outros[0]]; }).filter(x => x[1]);
+  const oc = atual(), l = PERIODOS.map(([p, r]) => { const s = sugestoesDe(p, oc, lista("looks")); return [r, s.melhor]; }).filter(x => x[1]);
   return l.length > 0 && html`<div class="resumo-dn"><div class="linha espalha"><h2>Seus melhores looks: ${oc.nome.toLowerCase()}</h2><a href="#sugestoes">Ver todas as sugestões</a></div>
     <div class="dupla">${l.map(([r, s]) => html`<button class="cartao-look" onClick=${() => abrirLook(s.look)}><${Prancheta} look=${s.look} /><strong>${r}</strong><span>${s.motivo}</span></button>`)}</div></div>`;
 }
@@ -29,7 +29,7 @@ export function TelaSugestoes({ abrirLook }) {
   return html`<section class="tela sugestoes-dn"><div class="titulo"><h1>Sugestões</h1><p>A melhor combinação para cada período, com as suas roupas</p></div>
     <${Chips} rotulo="Ocasião" opcoes=${ocasioes().map(o => o.nome)} valor=${oc.nome} mudar=${o => { escolhida = o; f(n => n + 1); }} />
     ${!ativos().length ? html`<p class="vaziop">Cadastre suas peças no <a href="#armario">Armário</a> e as sugestões aparecem aqui.</p>`
-      : html`<div class="periodos">${PERIODOS.map(([p, r]) => { const { salvos, outros } = sugestoesDe(p, oc, lista("looks")), [m, ...resto] = salvos.length ? salvos : outros, mais = salvos.length ? outros : [];
+      : html`<div class="periodos">${PERIODOS.map(([p, r]) => { const { melhor: m, salvos, outros } = sugestoesDe(p, oc, lista("looks")), resto = salvos.length ? salvos : outros, mais = salvos.length ? outros : [];
         return html`<section key=${p} class=${"periodo " + p}><h2>${r}</h2>
           ${!m ? html`<p>Suas peças ainda não formam um look bom para ${oc.nome.toLowerCase()}. Cadastre mais roupas ou pergunte na <a href="#consultoria">Consultoria</a> o que falta.</p>` : html`
           <div class="melhor"><button onClick=${() => abrirLook(m.look)} aria-label=${"Abrir " + (m.look.nome || pecas(m.look))}><${Prancheta} look=${m.look} /></button>

@@ -20,7 +20,7 @@ export function avaliar(pecas, { alvo = 3, temp = 25, chuva = false, ocasiao } =
     if (d < 45) { p += .5; bom.push("Cores vizinhas, que conversam entre si"); } else if (d > 150 && vivas.length === 2) { p += .1; bom.push("Cores opostas: contraste forte, chama atenção"); } else { p -= .9; alerta.push("As cores disputam atenção entre si"); } }
   const claros = roupa.map(i => hsl(i.cores?.[0]?.hex || "#888888")[2]);
   if (Math.max(...claros) - Math.min(...claros) < .1 && roupa.length > 2) { p -= .4; alerta.push("Pouco contraste entre as peças"); }
-  if (roupa.filter(i => i.estampa && !/^lis/i.test(i.estampa)).length > 1) { p -= .8; alerta.push("Mais de uma estampa no mesmo look"); }
+  if (roupa.filter(i => i.estampa && !/^lis[ao]/i.test(i.estampa)).length > 1) { p -= .8; alerta.push("Mais de uma estampa no mesmo look"); }
   const fs = roupa.map(i => i.formalidade || 3), media = fs.reduce((a, b) => a + b, 0) / fs.length;
   if (Math.max(...fs) - Math.min(...fs) > 2) { p -= .9; alerta.push("Mistura peça muito casual com peça formal"); }
   const df = media - alvo;
@@ -76,6 +76,7 @@ const uv = i => /\buv\b/i.test(i.nome + " " + (i.notas || ""));
 const banho = i => /banho|short de praia/i.test(i.nome + " " + (i.notas || ""));
 const banhoCerto = i => banho(i) && !/parece/i.test(i.notas || "");
 const treino = i => (i.ocasioes || []).includes("Esporte") || /treino|esportiv/i.test(i.nome);
+const estampada = i => !!i.estampa && !/^lis[ao]/i.test(i.estampa);
 const veludo = i => /veludo/i.test(i.tecido || "");
 const luz = i => hsl(i.cores?.[0]?.hex || "#888888")[2];
 const nomeCor = i => (i.cores?.[0]?.nome || i.nome).toLowerCase();
@@ -88,7 +89,10 @@ export function notaPeriodo(pecas, periodo, oc) {
   if (cima && baixo) {
     if (noite) {
       if (banho(baixo) || treino(baixo)) { p -= 1.5; dica.push("O short tem cara de praia ou treino para a noite."); }
-      if (veludo(baixo)) diz(.5, "a textura do veludo deixa mais arrumado");
+      if (cima.tipo === "camisa") diz(.9, "a camisa de botão é a opção mais arrumada para a noite");
+      if (estampada(cima) && !estampada(baixo)) diz(.3, "a estampa aparece bem sobre a parte de baixo lisa");
+      if (uv(cima) || treino(cima)) { p -= .8; dica.push("A camiseta tem cara de esporte; para jantar, prefira a camisa ou uma camiseta comum."); }
+      if (veludo(baixo)) diz(.5, cima.tipo === "camisa" ? "o veludo claro equilibra o look" : "a textura do veludo deixa mais arrumado");
       if (baixo.tipo === "jeans" || /jeans/i.test(baixo.tecido || "")) diz(.2, "o jeans segura o look sem formalidade");
       if (luz(cima) < .4 && luz(baixo) > .6) diz(.5, nomeCor(cima) + " em cima e claro embaixo dá um contraste limpo");
       if (!neutra(cima) && neutra(baixo)) diz(.2, nomeCor(cima) + " vira o destaque sobre base neutra");
@@ -97,6 +101,7 @@ export function notaPeriodo(pecas, periodo, oc) {
     } else {
       if (uv(cima) && oc.formalidade <= 2) diz(.8, "a camiseta tem proteção UV e cobre os ombros");
       if (praia && banhoCerto(baixo)) diz(.5, "o short é de banho e pode molhar");
+      if (praia && treino(cima) && !uv(cima)) diz(.3, "a malha esportiva é leve e cobre os ombros");
       if (treino(baixo)) diz(.1, "o short com forro acompanha caminhada e movimento");
       if (praia && (veludo(baixo) || /jeans/i.test(baixo.tecido || ""))) { p -= .6; dica.push("Este tecido demora a secar: deixe longe da areia molhada."); }
       if (regata(cima)) { diz(.05, "a regata é fresca para o calor"); if (praia) { p -= .4; dica.push("Os ombros ficam no sol: capriche no protetor."); } }
@@ -104,7 +109,7 @@ export function notaPeriodo(pecas, periodo, oc) {
     }
   }
   const m = motivos.sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => x[1]), t = m.length ? m.join(", e ") : (v.bom[0] || "Combinação simples, sem conflito de cor");
-  return { p, nota: Math.round(cap(p, 0, 5) * 2) / 2, motivo: t[0].toUpperCase() + t.slice(1) + ".", fora: v.alerta.some(a => /demais para a ocasião/.test(a)) || (noite && !!baixo && (banho(baixo) || treino(baixo))), dica: dica[0] || v.alerta[0] && v.alerta[0] + "." || "" };
+  return { p, nota: Math.round(cap(p, 0, 5) * 2) / 2, motivo: t[0].toUpperCase() + t.slice(1) + ".", fora: v.alerta.some(a => /demais para a ocasião/.test(a)) || (noite && !!baixo && (banho(baixo) || treino(baixo))) || (oc.formalidade >= 3 && baixo?.tipo === "bermuda"), dica: dica[0] || v.alerta[0] && v.alerta[0] + "." || "" };
 }
 
 /** Looks salvos do período, do melhor para o pior, e outras combinações que ainda não foram salvas. */
@@ -121,5 +126,7 @@ export function sugestoesDe(periodo, oc, looks) {
   novos.sort((a, b) => b.p - a.p);
   // no máximo dois looks com a mesma peça, para as opções não ficarem todas iguais
   const uso = {}, outros = novos.filter(n => n.look.itens.every(i => (uso[i] || 0) < 2) && (n.look.itens.forEach(i => { uso[i] = (uso[i] || 0) + 1; }), true)).slice(0, 6);
-  return { salvos, outros };
+  // o melhor sai das duas listas; no empate, fica o look que já está salvo
+  const melhor = outros[0] && (!salvos[0] || outros[0].p > salvos[0].p) ? outros[0] : salvos[0], resto = l => l.filter(x => x !== melhor);
+  return { melhor, salvos: resto(salvos), outros: resto(outros) };
 }

@@ -46,7 +46,7 @@ export async function pesquisar(texto, onText, signal) {
   const f = (sources || []).filter(s => /^https?:\/\//.test(s.url)).slice(0, 6); return { text, fontes: f.map(s => ({ url: s.url, title: String(s.title || s.url) })) };
 }
 
-const linhaPeca = u => i => { const x = u(i); return [i.id, i.nome, NOME_TIPO[i.tipo] || i.tipo, (i.cores || []).map(c => c.nome).join("/"), i.estampa && !/^lis/i.test(i.estampa) ? i.estampa : "", i.tecido, "formalidade " + (i.formalidade || "?"), "calor " + (i.calor || "?"), i.chuva ? "aguenta chuva" : "", (i.ocasioes || []).join("/"), "usos " + x.n].filter(Boolean).join(" | "); };
+const linhaPeca = u => i => { const x = u(i); return [i.id, i.nome, NOME_TIPO[i.tipo] || i.tipo, (i.cores || []).map(c => c.nome).join("/"), i.estampa && !/^lis[ao]/i.test(i.estampa) ? i.estampa : "", i.tecido, "formalidade " + (i.formalidade || "?"), "calor " + (i.calor || "?"), i.chuva ? "aguenta chuva" : "", (i.ocasioes || []).join("/"), "usos " + x.n].filter(Boolean).join(" | "); };
 export function contexto() {
   const p = perfil(), u = usos(), ai = ativos().slice(0, 260), d = lista("itens").filter(i => i.status === "desejo");
   return `HOJE: ${isoDia()}

@@ -10,7 +10,7 @@ const Secao = ({ t, children }) => html`<section class="u-secao"><h2 class="t-se
 
 export function TelaAmostra() {
   const reais = ativos(), pecas = reais.length >= 4 ? reais : TESTE, praia = perfil().ocasioes.find(o => o.nome === "Praia") || perfil().ocasioes[0];
-  const prontos = reais.length >= 4 ? ["dia", "noite"].flatMap(p => { const s = sugestoesDe(p, praia, lista("looks")); return [...s.salvos, ...s.outros].slice(0, 3); }).map(s => ({ pecas: s.look.itens.map(i => um("itens", i)), motivo: s.motivo })) : [];
+  const prontos = reais.length >= 4 ? ["dia", "noite"].flatMap(p => { const s = sugestoesDe(p, praia, lista("looks")); return [s.melhor, ...s.salvos, ...s.outros].filter(Boolean).slice(0, 3); }).map(s => ({ pecas: s.look.itens.map(i => um("itens", i)), motivo: s.motivo })) : [];
   const looks = prontos.length >= 3 ? prontos : [0, 1, 2].map(k => ({ pecas: [TESTE[k], TESTE[k + 3]], motivo: "Motivo do look em até duas linhas." }));
   const [k, setK] = useState(0), [filtro, setFiltro] = useState("Tudo"), [aba, setAba] = useState("Peças"), [folha, setFolha] = useState(false), [est, setEst] = useState("Parada"), [nav, setNav] = useState("hoje"), [atr, setAtr] = useState({ Categoria: ["Parte de cima", true], Cor: [pecas[0].cores[0].nome, true], Marca: ["Não informada", false] });
   const exemplo = t => avisar(t || "Este botão só mostra o visual nesta etapa"), l = looks[k % looks.length], tile = n => pecas[n % pecas.length];
