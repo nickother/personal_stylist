@@ -267,13 +267,13 @@
   },
   {
    "id": "short-esportivo-azul-1",
-   "nome": "Short esportivo azul com forro",
+   "nome": "Short esportivo marinho com forro",
    "categoria": "baixo",
    "tipo": "bermuda",
    "cores": [
     {
-     "hex": "#2F62B5",
-     "nome": "Azul"
+     "nome": "Marinho",
+     "hex": "#404E61"
     }
    ],
    "estampa": "lisa",
@@ -417,6 +417,33 @@
    "origem": null,
    "status": "ativo",
    "notas": ""
+  },
+  {
+   "id": "bermuda-moletom-off-white-1",
+   "nome": "Bermuda de moletom off-white",
+   "categoria": "baixo",
+   "tipo": "bermuda",
+   "cores": [
+    {
+     "nome": "Cru",
+     "hex": "#EAE4D8"
+    }
+   ],
+   "estampa": "lisa",
+   "tecido": "Moletom",
+   "formalidade": 1,
+   "calor": 3,
+   "chuva": false,
+   "ocasioes": [
+    "Fim de semana",
+    "Em casa"
+   ],
+   "marca": null,
+   "tamanho": null,
+   "dataCompra": null,
+   "origem": null,
+   "status": "ativo",
+   "notas": ""
   }
  ],
  "fotosTrocadas": {
@@ -440,6 +467,23 @@
   ],
   "regata-vinho-1": [
    17076
+  ],
+  "short-esportivo-azul-1": [
+   141328
   ]
+ },
+ "dadosTrocados": {
+  "short-esportivo-azul-1": {
+   "de": "Short esportivo azul com forro",
+   "para": {
+    "nome": "Short esportivo marinho com forro",
+    "cores": [
+     {
+      "nome": "Marinho",
+      "hex": "#404E61"
+     }
+    ]
+   }
+  }
  }
 }

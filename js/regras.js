@@ -103,7 +103,7 @@ export function notaPeriodo(pecas, periodo, oc, clima) {
       if (praia && banhoCerto(baixo)) diz(.5, "o short é de banho e pode molhar");
       if (praia && treino(cima) && !uv(cima)) diz(.3, "a malha esportiva é leve e cobre os ombros");
       if (treino(baixo)) diz(.1, "o short com forro acompanha caminhada e movimento");
-      if (praia && (veludo(baixo) || /jeans/i.test(baixo.tecido || ""))) { p -= .6; dica.push("Este tecido demora a secar: deixe longe da areia molhada."); }
+      if (praia && (veludo(baixo) || /jeans|moletom/i.test(baixo.tecido || ""))) { p -= .6; dica.push("Este tecido demora a secar: deixe longe da areia molhada."); }
       if (regata(cima)) { diz(.05, "a regata é fresca para o calor"); if (praia) { p -= .4; dica.push("Os ombros ficam no sol: capriche no protetor."); } }
       if (luz(cima) < .2) { p -= .25; dica.push("Peça escura esquenta mais no sol forte."); }
     }

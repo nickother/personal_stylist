@@ -29,6 +29,11 @@ export async function semear() {
   const j = await r.json();
   for (const p of j.pecas) if (!ja.has(p.id)) { if (!tem.has("itens/" + p.id)) await por("docs", "itens/" + p.id, { ...p, foto: "site:" + p.id }); ja.add(p.id); novas++; }
   if (novas) await por("ajustes", "semeadas", [...ja]);
+  // Correção de nome e cor de peça do app: só vale se a pessoa não mudou o nome.
+  for (const [id, { de, para }] of Object.entries(j.dadosTrocados || {})) {
+    const i = await pedido((await loja("docs")).get("itens/" + id));
+    if (i?.nome === de) await por("docs", "itens/" + id, { ...i, ...para });
+  }
   // Imagens antigas que vieram com o app, reconhecidas pelo tamanho exato, dão lugar às atuais. Foto trocada pela pessoa fica.
   for (const [id, tamanhos] of Object.entries(j.fotosTrocadas || {})) {
     const i = await pedido((await loja("docs")).get("itens/" + id)), f = i?.foto && await pedido((await loja("fotos")).get(i.foto));
