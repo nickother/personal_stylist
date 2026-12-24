@@ -29,7 +29,6 @@ export const CORES = [
 
 export const novoId = p => p + "-" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3);
 export const cap = (v, a, b) => Math.min(b, Math.max(a, v));
-export const reais = v => v == null || v === "" || isNaN(v) ? "sem preço" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: v < 100 ? 2 : 0 });
 export const dec = v => String(v).replace(".", ",");
 export const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
 export const semAcento = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -64,13 +63,13 @@ const I = {
   esq: "M15 5l-7 7 7 7", dir: "M9 5l7 7-7 7", sorteio: "M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3M14 9c.8-1.200 1.700-2 3-2h3M17 4l3 3-3 3M17 14l3 3-3 3",
   busca: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM16 16l5 5", foto: "M4 7h4l1.500-2h5L16 7h4v12H4zM12 16a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7Z", ok: "M5 12.500l4.500 4.500L19 7.500", envia: "M4 12l16-7-6 15-3-6z", para: "M7 7h10v10H7z", frente: "M12 19V5M6 11l6-6 6 6", lixo: "M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13",
 };
-export const Icone = ({ n, t = 22 }) => html`<svg class="ic" width=${t} height=${t} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${I[n]} /></svg>`;
+export const Icone = ({ n, t = 22 }) => html`<svg class="ic" width=${t} height=${t} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${I[n]} /></svg>`;
 
 export function Folha({ titulo, fechar, children, larga }) {
   const r = useRef();
   useEffect(() => { const d = r.current; d.showModal(); return () => d.open && d.close(); }, []);
   return html`<dialog ref=${r} class=${"folha" + (larga ? " larga" : "")} aria-label=${titulo} onCancel=${e => { if (e.target === r.current) { e.preventDefault(); fechar(); } }} onMouseDown=${e => e.target === r.current && fechar()}>
-    <div class="folha-in"><header><h2>${titulo}</h2><button class="redondo" aria-label="Fechar" onClick=${fechar}><${Icone} n="x" /></button></header>${children}</div></dialog>`;
+    <div class="folha-in"><span class="u-alca" aria-hidden="true"></span><header><h2>${titulo}</h2><button class="redondo" aria-label="Fechar" onClick=${fechar}><${Icone} n="x" /></button></header>${children}</div></dialog>`;
 }
 export const Chips = ({ opcoes, valor, mudar, rotulo, varios }) => html`<div class="chips" role="group" aria-label=${rotulo}>${opcoes.map(o => {
   const [v, t] = Array.isArray(o) ? o : [o, o], on = varios ? (valor || []).includes(v) : valor === v;

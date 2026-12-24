@@ -37,7 +37,7 @@ export function avaliar(pecas, { alvo = 3, temp = 25, chuva = false, ocasiao } =
 }
 
 const pega = a => a[Math.floor(Math.random() * a.length)];
-export const grupo = c => ativos().filter(i => c === "cima" ? i.categoria === "cima" || i.categoria === "inteira" : i.categoria === c);
+export const grupo = c => ativos().filter(i => !i.emLavagem).filter(i => c === "cima" ? i.categoria === "cima" || i.categoria === "inteira" : i.categoria === c);
 /** Sorteia um look respeitando as peças travadas. sel = { camada, cima, baixo, calcado, acessorio } com ids. */
 export function sortear(ctx, sel = {}, travas = {}) {
   const uso = usos(), g = Object.fromEntries(["camada", "cima", "baixo", "calcado", "acessorio"].map(c => [c, grupo(c)])), tent = [];
@@ -54,7 +54,7 @@ export function sortear(ctx, sel = {}, travas = {}) {
 }
 /** Quantos conjuntos completos com nota boa uma peça forma com o que já existe. */
 export function combinacoes(item) {
-  const ctx = { alvo: item.formalidade || 3, temp: 23 }, g = c => item.categoria === c || (c === "cima" && item.categoria === "inteira") ? [item] : grupo(c);
+  const ctx = { alvo: item.formalidade || 3, temp: 23 }, g = c => item.categoria === c || (c === "cima" && item.categoria === "inteira") ? [item] : c === "calcado" && !grupo(c).length ? [null] : grupo(c);
   const out = []; if (item.categoria === "acessorio") return out;
   for (const a of g("cima")) for (const b of a.categoria === "inteira" ? [null] : g("baixo")) for (const d of g("calcado")) {
     const l = [item.categoria === "camada" ? item : null, a, b, d].filter(Boolean), v = avaliar(l, ctx); if (v.p >= 3.5) out.push({ pecas: l, p: v.p, bruto: v.bruto });
@@ -65,7 +65,7 @@ export function combinacoes(item) {
 /** Posição padrão de cada peça na prancheta (em % da largura). */
 export function arrumar(pecas) {
   const pos = { camada: [27, 27, 44], cima: [pecas.some(i => i.categoria === "camada") ? 69 : 50, 27, 46], inteira: [54, 42, 58], baixo: [50, 68, 44], calcado: [80, 88, 32], acessorio: [16, 66, 24] }, n = {};
-  if (pecas.length === 2 && pecas.some(i => i.categoria === "cima") && pecas.some(i => i.categoria === "baixo")) { pos.cima = [50, 32, 50]; pos.baixo = [50, 77, 50]; }
+  if (pecas.length === 2 && pecas.some(i => i.categoria === "cima") && pecas.some(i => i.categoria === "baixo")) { pos.cima = [50, 28, 50]; pos.baixo = [50, 74, 50]; }
   return pecas.map((i, z) => { const k = n[i.categoria] = (n[i.categoria] || 0) + 1, [x, y, w] = pos[i.categoria] || pos.acessorio; const d = (k - 1) * 14; return { id: i.id, x: cap(x + (i.categoria === "acessorio" ? 0 : d * .5), 10, 90), y: cap(y + d, 8, 94), w, z }; });
 }
 
@@ -82,9 +82,9 @@ const luz = i => hsl(i.cores?.[0]?.hex || "#888888")[2];
 const nomeCor = i => (i.cores?.[0]?.nome || i.nome).toLowerCase();
 
 /** Nota de um look para o dia ou para a noite, com o motivo principal em uma linha. */
-export function notaPeriodo(pecas, periodo, oc) {
+export function notaPeriodo(pecas, periodo, oc, clima) {
   const noite = periodo === "noite", praia = oc.nome === "Praia", cima = pecas.find(i => i.categoria === "cima"), baixo = pecas.find(i => i.categoria === "baixo");
-  const v = avaliar(pecas, { alvo: praia ? (noite ? 2 : 1) : oc.formalidade, temp: noite ? 23 : 29, ocasiao: noite && praia ? null : oc.nome }); let p = v.bruto; const motivos = [], dica = [];
+  const v = avaliar(pecas, { alvo: praia ? (noite ? 2 : 1) : oc.formalidade, temp: clima?.temp ?? (noite ? 23 : 29), chuva: !!clima?.chuva, ocasiao: noite && praia ? null : oc.nome }); let p = v.bruto; const motivos = [], dica = [];
   const diz = (peso, t) => { p += peso; motivos.push([Math.abs(peso), t]); };
   if (cima && baixo) {
     if (noite) {
@@ -113,14 +113,14 @@ export function notaPeriodo(pecas, periodo, oc) {
 }
 
 /** Looks salvos do período, do melhor para o pior, e outras combinações que ainda não foram salvas. */
-export function sugestoesDe(periodo, oc, looks) {
-  const chave = ids => [...ids].sort().join("|"), at = new Map(ativos().map(i => [i.id, i])), serve = l => (l.ocasioes || []).includes(oc.nome) || (l.colecoes || []).some(c => semAcento(c).includes(semAcento(oc.nome)));
+export function sugestoesDe(periodo, oc, looks, clima) {
+  const chave = ids => [...ids].sort().join("|"), at = new Map(ativos().filter(i => !i.emLavagem).map(i => [i.id, i])), serve = l => (l.ocasioes || []).includes(oc.nome) || (l.colecoes || []).some(c => semAcento(c).includes(semAcento(oc.nome)));
   const da = l => l.itens.map(id => at.get(id)), completos = looks.filter(l => l.itens?.length > 1 && da(l).every(Boolean));
-  const salvos = completos.filter(l => serve(l) && periodoDe(l) === periodo).map(l => ({ look: l, ...notaPeriodo(da(l), periodo, oc) })).sort((a, b) => b.p - a.p);
+  const salvos = completos.filter(l => serve(l) && periodoDe(l) === periodo).map(l => ({ look: l, ...notaPeriodo(da(l), periodo, oc, clima) })).sort((a, b) => b.p - a.p);
   const ja = new Set(completos.map(l => chave(l.itens))), novos = [];
   for (const a of grupo("cima")) for (const b of a.categoria === "inteira" ? [null] : grupo("baixo")) {
     const base = [a, b].filter(Boolean); if (ja.has(chave(base.map(i => i.id)))) continue;
-    const pes = grupo("calcado").map(c => [...base, c]), melhor = (pes.length ? pes : [base]).map(l => ({ l, ...notaPeriodo(l, periodo, oc) })).sort((x, y) => y.p - x.p)[0];
+    const pes = grupo("calcado").map(c => [...base, c]), melhor = (pes.length ? pes : [base]).map(l => ({ l, ...notaPeriodo(l, periodo, oc, clima) })).sort((x, y) => y.p - x.p)[0];
     if (melhor.l.length > 1 && melhor.p >= 3 && !melhor.fora) novos.push({ look: { itens: melhor.l.map(i => i.id), nome: "", ocasioes: [oc.nome], periodo }, ...melhor });
   }
   novos.sort((a, b) => b.p - a.p);

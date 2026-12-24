@@ -21,7 +21,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -48,7 +47,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -75,7 +73,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -102,7 +99,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -130,7 +126,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -158,7 +153,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -186,7 +180,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -214,7 +207,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -242,7 +234,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -269,7 +260,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -297,7 +287,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -328,7 +317,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -359,7 +347,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -398,7 +385,6 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
@@ -427,11 +413,33 @@
    ],
    "marca": null,
    "tamanho": null,
-   "preco": null,
    "dataCompra": null,
    "origem": null,
    "status": "ativo",
    "notas": ""
   }
- ]
+ ],
+ "fotosTrocadas": {
+  "camiseta-branca-insider-1": [
+   14724
+  ],
+  "camiseta-marinho-insider-1": [
+   16082
+  ],
+  "camiseta-uv-cinza-1": [
+   19742
+  ],
+  "camiseta-uv-preta-1": [
+   10848
+  ],
+  "regata-branca-1": [
+   10346
+  ],
+  "regata-marinho-1": [
+   25828
+  ],
+  "regata-vinho-1": [
+   17076
+  ]
+ }
 }

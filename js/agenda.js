@@ -29,8 +29,8 @@ function EscolheLook({ titulo, fechar, escolher }) {
 
 const ESSENCIAIS = ["Roupa íntima", "Meias", "Pijama", "Nécessaire", "Carregador", "Documentos"];
 // Uma viagem pode ainda não ter data: aí valem os dias combinados e o resto aparece como "a definir".
-const nomeViagem = v => v.nome || v.destino || "Viagem";
-const datas = (v, o = { day: "numeric", month: "short" }) => v.inicio ? diaBonito(v.inicio, o) + " a " + diaBonito(v.fim || v.inicio, o) : (v.dias ? plural(v.dias, "dia", "dias") + ", " : "") + "data a definir";
+export const nomeViagem = v => v.nome || v.destino || "Viagem";
+export const datas = (v, o = { day: "numeric", month: "short" }) => v.inicio ? diaBonito(v.inicio, o) + " a " + diaBonito(v.fim || v.inicio, o) : (v.dias ? plural(v.dias, "dia", "dias") + ", " : "") + "data a definir";
 const gruposDe = v => [...(v.grupos || []), { nome: v.grupos?.length ? "Outros itens" : "Não esquecer", itens: v.extras || [], livre: true }];
 const tudoDe = v => [...v.itens, ...gruposDe(v).flatMap(g => g.itens)];
 

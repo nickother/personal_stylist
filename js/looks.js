@@ -4,13 +4,13 @@ import { lista, ativos, um, salvar, apagar, avisar, perfil } from "./dados.js";
 import { arrumar, periodoDe } from "./regras.js";
 import { Foto, Prancheta, Mini, pecasDe } from "./pecas.js";
 
-export function TelaLooks({ abrirLook }) {
-  const [col, setCol] = useState(""), [oc, setOc] = useState(""), todos = lista("looks").sort((a, b) => (b.favorito ? 1 : 0) - (a.favorito ? 1 : 0) || String(b.criadoEm || "").localeCompare(a.criadoEm || ""));
+export function ListaLooks({ abrirLook, inicial = "" }) {
+  const [col, setCol] = useState(inicial), [oc, setOc] = useState(""), todos = lista("looks").sort((a, b) => (b.favorito ? 1 : 0) - (a.favorito ? 1 : 0) || String(b.criadoEm || "").localeCompare(a.criadoEm || ""));
   const cols = [...new Set(todos.flatMap(l => l.colecoes || []))], ocs = [...new Set(todos.flatMap(l => l.ocasioes || []))], vis = todos.filter(l => (!col || (col === "*" ? l.favorito : l.colecoes?.includes(col))) && (!oc || l.ocasioes?.includes(oc)));
-  return html`<section class="tela"><div class="titulo"><h1>Looks</h1><p>${plural(todos.length, "look salvo", "looks salvos")}</p><button class="primario" onClick=${() => abrirLook({ itens: [] })}><${Icone} n="add" t=${20} /> Montar look</button></div>
+  return html`<div class="u-secao"><div class="u-entre"><p class="apoio">${plural(todos.length, "look salvo", "looks salvos")}</p>${todos.length > 0 && html`<button class="primario" onClick=${() => abrirLook({ itens: [] })}>Montar look</button>`}</div>
     ${todos.length > 0 && html`<div class="filtros"><${Chips} rotulo="Coleção" opcoes=${[["", "Todos"], ["*", "Favoritos"], ...cols.map(c => [c, c])]} valor=${col} mudar=${setCol} />${ocs.length > 0 && html`<select aria-label="Ocasião" value=${oc} onChange=${e => setOc(e.target.value)}><option value="">Todas as ocasiões</option>${ocs.map(o => html`<option>${o}</option>`)}</select>`}</div>`}
     ${vis.length ? html`<div class="grade-looks">${vis.map(l => html`<button key=${l.id} class="cartao-look" onClick=${() => abrirLook(l)}><${Prancheta} look=${l} /><strong>${l.favorito ? "★ " : ""}${l.nome}</strong><span>${(l.ocasioes || []).join(", ")}</span></button>`)}</div>`
-      : html`<${Vazio} titulo=${todos.length ? "Nada nesta seleção" : "Nenhum look salvo ainda"} texto=${todos.length ? "Troque a coleção ou a ocasião." : "Monte um na prancheta ou sorteie na tela Vestir e salve os que gostar."}>${!todos.length && html`<button class="primario" onClick=${() => abrirLook({ itens: [] })}>Montar o primeiro</button>`}<//>`}</section>`;
+      : html`<${Vazio} titulo=${todos.length ? "Nada nesta seleção" : "Nenhum look salvo ainda"} texto=${todos.length ? "Troque a coleção ou a ocasião." : "Monte um na prancheta ou salve os que gostar nas sugestões."}>${!todos.length && html`<button class="primario" onClick=${() => abrirLook({ itens: [] })}>Montar o primeiro</button>`}<//>`}</div>`;
 }
 
 export function Montador({ look, fechar }) {

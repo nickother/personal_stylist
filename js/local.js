@@ -26,8 +26,14 @@ export const fotos = async () => (await tudo("fotos")).map(([id, f]) => [id, new
 export async function semear() {
   const r = await fetch("roupas/pecas.json"); if (!r.ok) return;
   const ja = new Set(await pedido((await loja("ajustes")).get("semeadas")) || []), tem = new Set((await tudo("docs")).map(([k]) => k)); let novas = 0;
-  for (const p of (await r.json()).pecas) if (!ja.has(p.id)) { if (!tem.has("itens/" + p.id)) await por("docs", "itens/" + p.id, { ...p, foto: "site:" + p.id }); ja.add(p.id); novas++; }
+  const j = await r.json();
+  for (const p of j.pecas) if (!ja.has(p.id)) { if (!tem.has("itens/" + p.id)) await por("docs", "itens/" + p.id, { ...p, foto: "site:" + p.id }); ja.add(p.id); novas++; }
   if (novas) await por("ajustes", "semeadas", [...ja]);
+  // Imagens antigas que vieram com o app, reconhecidas pelo tamanho exato, dão lugar às atuais. Foto trocada pela pessoa fica.
+  for (const [id, tamanhos] of Object.entries(j.fotosTrocadas || {})) {
+    const i = await pedido((await loja("docs")).get("itens/" + id)), f = i?.foto && await pedido((await loja("fotos")).get(i.foto));
+    if (f && tamanhos.includes(f.bytes.byteLength)) { await por("docs", "itens/" + id, { ...i, foto: "site:" + id }); await tirar("fotos", i.foto); }
+  }
 }
 
 export const downloads = { async save({ filename, data }) {
